@@ -1,18 +1,23 @@
 # 🚀 TaskFlow
 
-A modern and responsive **Task Management Web App** built with HTML, CSS, and JavaScript.
+A modern, responsive **Task Management Web App** built with HTML, CSS, and JavaScript.
+
+## 🌐 Live Demo
+
+👉 https://task-flow-ten-wine.vercel.app/
 
 ## ✨ Features
 
 * ➕ Add, edit and delete tasks
 * ✅ Mark tasks as completed
 * 🎯 Priority levels and categories
-* 📅 Due dates and overdue alerts
+* 📅 Due dates with overdue alerts
 * 🔍 Search and filter tasks
-* 📊 Task statistics and progress
-* 💾 LocalStorage data persistence
+* 📊 Task statistics and progress tracking
+* 💾 LocalStorage persistence
 * 🌙 Dark / Light mode
-* 📱 Responsive glassmorphism UI
+* 🪟 Modern glassmorphism UI
+* 📱 Fully responsive design
 
 ## 🛠️ Tech Stack
 
@@ -38,6 +43,13 @@ task_flow/
 B.E. Electronics and Communication Engineering
 Bannari Amman Institute of Technology
 
+## 🔗 Links
+
+* 🌐 Live Demo: https://task-flow-ten-wine.vercel.app/
+* 💻 GitHub: https://github.com/hindhuja-712/task_flow
+
 ---
+
+### Built with HTML, CSS & JavaScript with love ❤️
 
 ⭐ If you like this project, consider giving it a star!
