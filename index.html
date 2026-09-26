@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Task Manager</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c3aed'/%3E%3Cpath d='M28 52l15 15 30-34' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-check-double"></i>
+            </div>
+
+            <div>
+                <h1>Task<span>Flow</span></h1>
+                <p>Organize. Prioritize. Achieve.</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="date-display">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate"></span>
+            </div>
+
+            <button class="icon-button" id="themeToggle" title="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="welcome-card glass-card">
+            <div class="welcome-content">
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h2>Plan your day.<br><span>Achieve your goals.</span></h2>
+                <p>
+                    Manage your daily tasks, track your progress and stay focused
+                    on what matters most.
+                </p>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+        </section>
+
+        <section class="stats-grid" id="statistics">
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span>Total Tasks</span>
+                <strong id="totalTasks">0</strong>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <span>Pending Tasks</span>
+                <strong id="pendingTasks">0</strong>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <span>Completed</span>
+                <strong id="completedTasks">0</strong>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-flag"></i>
+                </div>
+                <span>High Priority</span>
+                <strong id="highPriorityTasks">0</strong>
+            </div>
+
+        </section>
+
+        <section class="workspace">
+
+            <div class="form-card glass-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CREATE A NEW TASK</p>
+                        <h2><i class="fa-solid fa-plus"></i> Add Task</h2>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="Enter task title..."
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea
+                            id="taskDescription"
+                            rows="3"
+                            placeholder="Add a short description..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskCategory">Category</label>
+                            <select id="taskCategory">
+                                <option value="Personal">Personal</option>
+                                <option value="Work">Work</option>
+                                <option value="Study">Study</option>
+                                <option value="Health">Health</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="progress-card glass-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h2>Completion Rate</h2>
+                    </div>
+                </div>
+
+                <div class="progress-content">
+                    <div class="progress-ring" id="progressRing">
+                        <div>
+                            <strong id="progressValue">0%</strong>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="progress-message" id="progressMessage">
+                    Start adding tasks to track your progress.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="tasks-section glass-card" id="taskList">
+
+            <div class="section-heading task-heading">
+                <div>
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h2><i class="fa-solid fa-list-check"></i> My Tasks</h2>
+                </div>
+
+                <button class="secondary-button" id="clearCompleted">
+                    <i class="fa-solid fa-broom"></i>
+                    Clear Completed
+                </button>
+            </div>
+
+            <div class="filters" id="filters">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tasks...">
+                </div>
+
+                <div class="filter-group">
+                    <button class="filter-button active" data-status="all">
+                        All
+                    </button>
+
+                    <button class="filter-button" data-status="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-button" data-status="completed">
+                        Completed
+                    </button>
+                </div>
+
+                <select id="priorityFilter" class="priority-filter">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+            </div>
+
+            <div id="taskContainer" class="task-container"></div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <h3>No tasks found</h3>
+                <p>Add a task to start organizing your day.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <span>TaskFlow</span>
+                </div>
+
+                <p>
+                    A simple and powerful task manager designed to help you
+                    organize your work and achieve your goals.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://github.com/hindhuja-712"
+                        target="_blank"
+                        aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="mailto:hindhuja0712@gmail.com"
+                        aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Product</h3>
+
+                <a href="#taskForm">Add Tasks</a>
+                <a href="#taskList">Task Management</a>
+                <a href="#statistics">Task Analytics</a>
+                <a href="#filters">Search & Filters</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Company</h3>
+
+                <button onclick="openFooterModal('about')">About</button>
+                <button onclick="openFooterModal('privacy')">Privacy Policy</button>
+                <button onclick="openFooterModal('terms')">Terms & Conditions</button>
+                <button onclick="openFooterModal('security')">Security</button>
+            </div>
+
+            <div class="footer-column">
+                <h3>Support</h3>
+
+                <button onclick="openFooterModal('help')">Help Center</button>
+                <button onclick="openFooterModal('faq')">FAQ</button>
+                <button onclick="openFooterModal('contact')">Contact Us</button>
+                <button onclick="openFooterModal('feedback')">Feedback</button>
+            </div>
+
+            <div class="footer-column developer-column">
+                <h3>Developer</h3>
+
+                <h4>Hindhuja G.</h4>
+                <p>B.E. Electronics and Communication Engineering</p>
+                <p>Bannari Amman Institute of Technology</p>
+
+                <a href="mailto:hindhuja0712@gmail.com">
+                    hindhuja0712@gmail.com
+                </a>
+
+                <a href="https://github.com/hindhuja-712"
+                    target="_blank">
+                    <i class="fa-brands fa-github"></i>
+                    GitHub Profile
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TaskFlow. All rights reserved.</p>
+
+            <div>
+                <button onclick="openFooterModal('privacy')">
+                    Privacy
+                </button>
+
+                <button onclick="openFooterModal('terms')">
+                    Terms
+                </button>
+
+                <button onclick="openFooterModal('contact')">
+                    Contact
+                </button>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- Footer Information Modal -->
+    <div class="footer-modal-overlay" id="footerModalOverlay">
+
+        <div class="footer-modal glass-card">
+
+            <button class="modal-close" id="closeFooterModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-icon" id="footerModalIcon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <h2 id="footerModalTitle">About TaskFlow</h2>
+
+            <div class="modal-content" id="footerModalContent"></div>
+
+            <button class="primary-button modal-ok-button"
+                id="footerModalOkay">
+                Got it
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="edit-modal-overlay" id="editModalOverlay">
+
+        <div class="edit-modal glass-card">
+
+            <button class="modal-close" id="closeEditModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2>Edit Task</h2>
+
+            <form id="editTaskForm">
+
+                <input type="hidden" id="editTaskId">
+
+                <div class="form-group">
+                    <label for="editTaskTitle">Task Title</label>
+                    <input type="text" id="editTaskTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTaskDescription">Description</label>
+                    <textarea id="editTaskDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="editTaskPriority">Priority</label>
+                        <select id="editTaskPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editTaskCategory">Category</label>
+                        <select id="editTaskCategory">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editTaskDueDate">Due Date</label>
+                        <input type="date" id="editTaskDueDate">
+                    </div>
+
+                </div>
+
+                <button class="primary-button" type="submit">
+                    <i class="fa-solid fa-save"></i>
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
